@@ -1,0 +1,48 @@
+<h3>
+Passenger Information
+</h3>
+
+
+<input
+placeholder="First Name"
+[(ngModel)]="passenger.firstName"
+/>
+
+
+<input
+placeholder="Last Name"
+[(ngModel)]="passenger.lastName"
+/>
+
+
+<input
+type="number"
+placeholder="Age"
+[(ngModel)]="passenger.age"
+/>
+
+
+<select
+[(ngModel)]="passenger.gender">
+
+<option value="">
+Select Gender
+</option>
+
+<option>
+Male
+</option>
+
+<option>
+Female
+</option>
+
+</select>
+
+
+<button
+(click)="submit()">
+
+Add Passenger
+
+</button>

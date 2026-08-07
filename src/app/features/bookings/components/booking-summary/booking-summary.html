@@ -1,0 +1,54 @@
+<h3>
+  Booking Summary
+</h3>
+
+<div *ngIf="booking && booking.schedule">
+
+  <p>
+    Ferry:
+    {{booking.schedule.ferry.name}}
+  </p>
+
+  <p>
+    Route:
+    <!-- Displays the dynamic origin and destination selected in home.ts -->
+    {{booking.schedule.route.origin}}
+    ➜
+    {{booking.schedule.route.destination}}
+  </p>
+
+  <p>
+    Departure:
+    {{booking.schedule.departureTime}}
+  </p>
+
+  <p>
+    Arrival:
+    {{booking.schedule.arrivalTime}}
+  </p>
+
+  <p>
+    Fare:
+    ₱{{booking.schedule.fare | number:'1.2-2'}}
+  </p>
+
+</div>
+
+<h4>
+  Passengers
+</h4>
+
+<ul>
+  <li *ngFor="let passenger of booking?.passengers">
+    {{passenger.firstName}}
+    {{passenger.lastName}}
+  </li>
+</ul>
+
+<h3>
+  Total:
+  ₱{{booking?.total | number:'1.2-2'}}
+</h3>
+
+<!-- Footer matching your design system -->
+<app-footer></app-footer>

@@ -1,0 +1,147 @@
+$primary-orange: #FF6600;
+$text-dark: #1E293B;
+$text-light: #64748B;
+$border-color: #E2E8F0;
+
+.schedules-page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+// Center and Compact Selection Card
+.selection-summary-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.centered-summary-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  padding: 20px 30px;
+  width: 100%;
+  max-width: 850px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+
+  .summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed $border-color;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+
+    .trip-type-badge {
+      background-color: #FFF5EE;
+      color: $primary-orange;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .step-indicator {
+      font-size: 0.8rem;
+      color: $text-light;
+    }
+  }
+
+  .summary-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+    }
+  }
+
+  .location-flow {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1.2;
+
+    .swap-arrow {
+      font-size: 1.25rem;
+      color: $primary-orange;
+      font-weight: bold;
+    }
+  }
+
+  .date-flow {
+    display: flex;
+    gap: 24px;
+    flex: 1;
+  }
+
+  .vertical-divider {
+    width: 1px;
+    height: 40px;
+    background-color: $border-color;
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  .loc, .date-block {
+    display: flex;
+    flex-direction: column;
+
+    .label {
+      font-size: 0.75rem;
+      color: $text-light;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin-top: 2px;
+    }
+  }
+}
+
+// Layout columns for Round Trip side-by-side or stacked One Way
+.schedules-sections-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 30px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.schedule-column {
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+
+    .route-sub {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: $text-light;
+      margin-top: 4px;
+    }
+  }
+
+  .cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}

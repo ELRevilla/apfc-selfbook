@@ -1,0 +1,22 @@
+<header class="navbar-header" [class.scrolled]="isScrolled">
+  <div class="navbar-container">
+
+    <!-- Logo (Left) -->
+    <div class="brand">
+      <a routerLink="/" class="logo-link">
+        <img src="assets/images/logo/fc-logo.png" alt="FastCat Logo" class="logo-img" />
+      </a>
+    </div>
+
+    <!-- Straight Navigation Line (Center - no capsule background) -->
+    <nav class="nav-capsule">
+      <ul class="nav-list">
+        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+        <li><a routerLink="/schedules" routerLinkActive="active">Schedules</a></li>
+        <li><a routerLink="/bookings" routerLinkActive="active">My Bookings</a></li>
+        <li><a routerLink="/login" routerLinkActive="active">Login</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>

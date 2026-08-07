@@ -1,0 +1,60 @@
+<div class="schedule-card" [ngClass]="{ 'active-card': isSelected }">
+  <div class="card-inner-layout">
+
+    <!-- Left Column: Vessel/Ferry Stack -->
+    <div class="vessel-stack">
+      <div class="avatar-circle">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M4 21h16a1 1 0 0 0 .93-.64l3-8A1 1 0 0 0 23 11h-1.12c-.52-1.93-1.44-4.22-2.73-6.52A1.5 1.5 0 0 0 17.85 3.8a6.5 6.5 0 0 1-5.1 1.7L9.4 5c-1.14-.11-2.22.46-2.74 1.48L4.35 11H2a1 1 0 0 0-.93 1.36l3 8A1 1 0 0 0 5 21z"/>
+        </svg>
+      </div>
+      <div class="vessel-meta">
+        <h4 class="vessel-name">{{ schedule.ferry.name }}</h4>
+        <span class="vessel-capacity">Capacity: {{ schedule.ferry.capacity }} passengers</span>
+      </div>
+    </div>
+
+    <!-- Center Column: Route & Time Stack -->
+    <div class="route-timeline-stack">
+      <!-- Departure Info -->
+      <div class="timeline-endpoint text-right">
+        <span class="schedule-time">{{ schedule.departureTime }}</span>
+        <!-- Corrected to use origin -->
+        <span class="terminal-name">{{ schedule.route.origin }}</span>
+      </div>
+
+      <!-- Connector Track -->
+      <div class="timeline-path">
+        <div class="path-line"></div>
+        <div class="path-pill">
+          <span>Direct</span>
+        </div>
+        <div class="path-dot"></div>
+      </div>
+
+      <!-- Arrival Info -->
+      <div class="timeline-endpoint text-left">
+        <span class="schedule-time">{{ schedule.arrivalTime }}</span>
+        <!-- Corrected to use destination -->
+        <span class="terminal-name">{{ schedule.route.destination }}</span>
+      </div>
+    </div>
+
+    <!-- Right Column: Fare & Selection Action Stack -->
+    <div class="pricing-stack">
+      <div class="status-badge" [class.low-inventory]="schedule.availableSeats < 15">
+        {{ schedule.availableSeats }} seats remaining
+      </div>
+
+      <div class="fare-container">
+        <span class="currency">₱</span>
+        <span class="amount">{{ schedule.fare | number:'1.2-2' }}</span>
+      </div>
+
+      <button type="button" class="btn-select-schedule" (click)="bookNow(); $event.stopPropagation()">
+        Select Route
+      </button>
+    </div>
+
+  </div>
+</div>

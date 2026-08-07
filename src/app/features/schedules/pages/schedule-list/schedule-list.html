@@ -1,0 +1,32 @@
+<div class="schedule-list-container">
+
+  <!-- Outbound Section -->
+  <div class="schedule-column">
+    <h3 class="section-title">
+      Select Outbound Trip
+      <span class="sub-label">({{ searchParams.fromLocation || 'Cebu' }} → {{ searchParams.toLocation || 'Ormoc' }})</span>
+    </h3>
+    <div class="cards-stack">
+      <app-schedule-card
+        *ngFor="let schedule of outboundSchedules"
+        [schedule]="schedule">
+      </app-schedule-card>
+    </div>
+  </div>
+
+  <!-- Return Section (Conditionally displayed depending on Trip Type) -->
+  <div class="schedule-column" *ngIf="searchParams.tripType === 'return'">
+    <h3 class="section-title">
+      Select Return Trip
+      <span class="sub-label">({{ searchParams.toLocation || 'Ormoc' }} → {{ searchParams.fromLocation || 'Cebu' }})</span>
+    </h3>
+    <div class="cards-stack">
+      <app-schedule-card
+        *ngFor="let schedule of returnSchedules"
+        [schedule]="schedule">
+      </app-schedule-card>
+    </div>
+  </div>
+
+</div>
+<app-footer></app-footer>

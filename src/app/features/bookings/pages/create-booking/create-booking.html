@@ -1,0 +1,24 @@
+<h1>
+Create Ferry Booking
+</h1>
+
+
+<app-passenger-form
+
+(passengerAdded)="addPassenger($event)">
+
+</app-passenger-form>
+
+
+
+<app-booking-summary
+
+[booking]="booking">
+
+</app-booking-summary>
+<button
+(click)="confirmBooking()">
+
+Confirm Booking
+
+</button>

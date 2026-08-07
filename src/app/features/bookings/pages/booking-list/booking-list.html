@@ -1,0 +1,81 @@
+<div class="schedules-page-container">
+
+  <!-- Centered & Tailored Selection Summary -->
+  <div class="selection-summary-wrapper">
+    <div class="centered-summary-card">
+      <div class="summary-header">
+        <span class="trip-type-badge">
+          {{ tripSelection?.tripType === 'return' ? '🔄 Round Trip' : '➡️ One Way' }}
+        </span>
+        <span class="step-indicator">Step 1 of 2: Select Schedule</span>
+      </div>
+
+      <div class="summary-body">
+        <div class="location-flow">
+          <div class="loc">
+            <span class="label">Origin</span>
+            <span class="value">{{ tripSelection?.fromLocation || 'Cebu' }}</span>
+          </div>
+          <div class="swap-arrow">⇄</div>
+          <div class="loc">
+            <span class="label">Destination</span>
+            <span class="value">{{ tripSelection?.toLocation || 'Tagbilaran Bohol' }}</span>
+          </div>
+        </div>
+
+        <div class="vertical-divider"></div>
+
+        <div class="date-flow">
+          <div class="date-block">
+            <span class="label">Outbound</span>
+            <span class="value">{{ tripSelection?.outboundDate | date:'EEEE, MMM d, y' }}</span>
+          </div>
+          <div class="date-block" *ngIf="tripSelection?.tripType === 'return'">
+            <span class="label">Return</span>
+            <span class="value">{{ tripSelection?.returnDate | date:'EEEE, MMM d, y' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Schedules Output Grid -->
+  <div class="schedules-sections-container">
+
+    <!-- Outbound Trip Section (Always displayed) -->
+    <div class="schedule-column">
+      <h3 class="section-title">
+        Select Outbound Voyage
+        <span class="route-sub">({{ tripSelection?.fromLocation || 'Cebu' }} → {{ tripSelection?.toLocation || 'Tagbilaran' }})</span>
+      </h3>
+
+      <div class="cards-list">
+        <app-schedule-card
+          *ngFor="let schedule of outboundSchedules"
+          [schedule]="schedule"
+          [isSelected]="selectedOutboundId === schedule.id"
+          (click)="selectOutbound(schedule.id)">
+        </app-schedule-card>
+      </div>
+    </div>
+
+    <!-- Return Trip Section (Only displays if tripType is 'return' / Roundtrip) -->
+    <div class="schedule-column" *ngIf="tripSelection?.tripType === 'return'">
+      <h3 class="section-title">
+        Select Return Voyage
+        <span class="route-sub">({{ tripSelection?.toLocation || 'Tagbilaran' }} → {{ tripSelection?.fromLocation || 'Cebu' }})</span>
+      </h3>
+
+      <div class="cards-list">
+        <app-schedule-card
+          *ngFor="let schedule of returnSchedules"
+          [schedule]="schedule"
+          [isSelected]="selectedReturnId === schedule.id"
+          (click)="selectReturn(schedule.id)">
+        </app-schedule-card>
+      </div>
+    </div>
+
+  </div>
+</div>
+<app-footer></app-footer>

@@ -1,0 +1,823 @@
+// Sea-Inspired Color Configurations
+$brand-orange: #ff6b00;
+$brand-orange-hover: #ff8526;
+$brand-orange-glow: rgba(255, 107, 0, 0.4);
+
+// Soft ocean-mist light tones
+$light-sea-bg: #edf6f8;
+$light-sea-accent: #d2e4eb;
+$deep-maritime-navy: #0d2535;
+$navy-muted: rgba(13, 37, 53, 0.7);
+
+// Frost Glass configuration for Hero
+$glass-bg: rgba(237, 246, 248, 0.88);
+$glass-border: rgba(13, 37, 53, 0.15);
+$glass-blur: 16px;
+$glass-shadow: 0 16px 45px 0 rgba(13, 37, 53, 0.15);
+$text-color: #0d2535;
+$text-muted: rgba(13, 37, 53, 0.65);
+
+// Brand Colors
+$fastcat-blue: #0066b3;
+$fastcat-orange: #ff6b00;
+
+html {
+  scroll-behavior: smooth;
+}
+
+.main-page-container {
+  width: 100%;
+}
+
+// 1. ADAPTED TO FULL SCREEN (100vh)
+.hero-section {
+  position: relative;
+  height: 100vh;             // Forced full screen
+  min-height: 720px;         // Fallback minimum ceiling for small devices
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   // Centers contents vertically
+  align-items: flex-start;
+  background-size: cover;
+  background-position: center;
+  padding: 0 10%;
+  color: #ffffff;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+  overflow: hidden;          // Hides absolute wave overflowing elements
+
+  @media (max-width: 992px) {
+    padding: 0 5%;
+  }
+}
+
+// 2. SMOOTH ANIMATIONS & REVEAL EFFECTS
+.hero-content {
+  text-align: left;
+  width: 100%;
+  max-width: 800px;
+  box-sizing: border-box;
+  z-index: 2;
+
+  // Keyframe triggers
+  &.animate-fade-in {
+    animation: fadeInUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  }
+}
+
+// Search Panel Overlay
+.search-panel-overlay {
+  width: 100%;
+  max-width: 1240px;
+  margin-top: 2rem;
+  z-index: 10;
+  box-sizing: border-box;
+
+  &.animate-card-delay {
+    opacity: 0;
+    animation: fadeInUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  }
+}
+
+// 3. LAYERED ANIMATED WATER WAVES (At the bottom of background)
+.wave-animation-wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  z-index: 8; // Sits above bg image, below the search card overlay
+  pointer-events: none;
+
+  .ocean-waves {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin-bottom: -7px; /* Fixes browser subpixel gap */
+    min-height: 80px;
+    max-height: 120px;
+  }
+
+  /* Parallax movement configuration for dynamic CSS waves */
+  .wave-layers > use {
+    animation: move-wave 24s cubic-bezier(.55, .5, .45, .5) infinite;
+  }
+  .wave-layers > use:nth-child(1) {
+    animation-delay: -2s;
+    animation-duration: 7s;
+  }
+  .wave-layers > use:nth-child(2) {
+    animation-delay: -3s;
+    animation-duration: 10s;
+  }
+  .wave-layers > use:nth-child(3) {
+    animation-delay: -4s;
+    animation-duration: 13s;
+  }
+  .wave-layers > use:nth-child(4) {
+    animation-delay: -5s;
+    animation-duration: 20s;
+  }
+}
+
+// Pure CSS wave translation animation
+@keyframes move-wave {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+// Reveal keyframes
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Compact sea-glass search card
+.search-card {
+  background: $glass-bg;
+  backdrop-filter: blur($glass-blur);
+  -webkit-backdrop-filter: blur($glass-blur);
+  border: 1px solid $glass-border;
+  border-radius: 20px;
+  padding: 1.25rem 2rem;
+  box-shadow: $glass-shadow;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+// Consolidated Top Bar Controls
+.card-top-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid rgba(13, 37, 53, 0.12);
+  padding-bottom: 0.85rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .floating-trip-tabs {
+    display: inline-flex;
+    gap: 0.5rem;
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.25rem;
+      border-radius: 30px;
+      border: 1px solid rgba(13, 37, 53, 0.15);
+      background: rgba(13, 37, 53, 0.04);
+      color: $deep-maritime-navy;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+
+      &:hover {
+        background: rgba(13, 37, 53, 0.08);
+      }
+
+      &.active {
+        background: $brand-orange;
+        color: #ffffff;
+        border-color: $brand-orange;
+        box-shadow: 0 4px 15px $brand-orange-glow;
+      }
+
+      .tab-icon {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  .btn-select-map {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: 1px solid rgba(13, 37, 53, 0.25);
+    color: $deep-maritime-navy;
+    padding: 0.5rem 1.1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(13, 37, 53, 0.05);
+      border-color: $brand-orange;
+      color: $brand-orange;
+    }
+
+    .map-icon {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+
+// Continuous Form
+.search-form-continuous {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.85rem;
+
+  @media (max-width: 992px) {
+    flex-direction: column;
+  }
+}
+
+// Input segments
+.input-segment {
+  flex: 1.2;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(13, 37, 53, 0.1);
+  border-radius: 14px;
+  padding: 0.65rem 1.15rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  box-sizing: border-box;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: $brand-orange;
+  }
+
+  &.is-disabled {
+    opacity: 0.45;
+    background: rgba(13, 37, 53, 0.02);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .segment-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.85px;
+    color: $text-muted;
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+  }
+
+  .trigger-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: $deep-maritime-navy;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &.placeholder {
+      color: rgba(13, 37, 53, 0.4);
+    }
+  }
+
+  .date-input-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: $deep-maritime-navy;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      width: 100%;
+      cursor: pointer;
+
+      &::placeholder {
+        color: rgba(13, 37, 53, 0.4);
+      }
+    }
+
+    .custom-datepicker-toggle {
+      color: rgba(13, 37, 53, 0.6);
+
+      &:hover {
+        color: $brand-orange;
+      }
+    }
+  }
+}
+
+// Swap Button
+.swap-divider-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 992px) {
+    margin: -0.25rem 0;
+  }
+
+  .btn-swap-arrows {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(13, 37, 53, 0.05);
+    border: 1px solid rgba(13, 37, 53, 0.15);
+    backdrop-filter: blur($glass-blur);
+    -webkit-backdrop-filter: blur($glass-blur);
+    color: $deep-maritime-navy;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(13, 37, 53, 0.08);
+
+    &:hover {
+      transform: rotate(180deg);
+      background: $brand-orange;
+      border-color: $brand-orange;
+      color: #ffffff;
+      box-shadow: 0 4px 15px $brand-orange-glow;
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+// Dropdowns
+.custom-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 100%;
+  min-width: 300px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(13, 37, 53, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(13, 37, 53, 0.15);
+  z-index: 100;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-sizing: border-box;
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(13, 37, 53, 0.04);
+    border: 1px solid rgba(13, 37, 53, 0.1);
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+
+    .search-icon {
+      width: 18px;
+      height: 18px;
+      color: rgba(13, 37, 53, 0.4);
+    }
+
+    .search-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: $deep-maritime-navy;
+      font-size: 0.95rem;
+      width: 100%;
+
+      &::placeholder {
+        color: rgba(13, 37, 53, 0.4);
+      }
+    }
+  }
+
+  .options-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 220px;
+    overflow-y: auto;
+
+    .option-item {
+      padding: 0.75rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: $deep-maritime-navy;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: $brand-orange;
+        color: #ffffff;
+      }
+    }
+
+    .no-options {
+      padding: 0.75rem;
+      font-size: 0.9rem;
+      color: rgba(13, 37, 53, 0.4);
+      text-align: center;
+    }
+  }
+}
+
+// Action search submit button
+.submit-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 992px) {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .btn-search-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, $brand-orange, #ff9233);
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.7rem 1.85rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px $brand-orange-glow;
+    width: auto;
+    min-width: 140px;
+    white-space: nowrap;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 107, 0, 0.5);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    .search-icon-svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+// ==========================================
+// MARITIME JOURNAL / REMINDERS / ANIMATIONS
+// ==========================================
+.ferry-ships-section {
+  background: linear-gradient(180deg, $light-sea-bg 0%, #ffffff 100%);
+  color: $deep-maritime-navy;
+  padding: 8rem 5% 6rem 5%; // Reduced top padding because waves sit at 100vh
+  border-top: none;
+
+  .why-choose-us-split-layout {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 4.5rem;
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 2rem;
+    margin: 0 auto;
+    box-sizing: border-box;
+
+    @media (max-width: 992px) {
+      flex-direction: column;
+      gap: 3.5rem;
+      text-align: center;
+      padding: 0;
+    }
+  }
+
+  .fleet-gallery-collage {
+    flex: 1.3 1 55%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 800px;
+    width: 100%;
+    box-sizing: border-box;
+
+    .collage-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .collage-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(13, 37, 53, 0.18);
+      background-color: rgba(255, 255, 255, 0.05);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+                  transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(13, 37, 53, 0.3);
+
+        img {
+          transform: scale(1.06);
+        }
+      }
+    }
+
+    &.animate-visible {
+      .collage-item {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .col-left .collage-item:nth-child(1) { transition-delay: 0.1s; }
+      .col-right .collage-item:nth-child(1) { transition-delay: 0.22s; }
+      .col-left .collage-item:nth-child(2) { transition-delay: 0.35s; }
+      .col-right .collage-item:nth-child(2) { transition-delay: 0.48s; }
+    }
+
+    .col-left {
+      .item-tall { height: 480px; }
+      .item-short { height: 300px; }
+    }
+    .col-right {
+      .item-short { height: 300px; }
+      .item-tall { height: 480px; }
+    }
+
+    @media (max-width: 992px) {
+      .col-left .item-tall, .col-left .item-short,
+      .col-right .item-short, .col-right .item-tall {
+        height: 240px;
+      }
+    }
+  }
+
+  .why-choose-us-content {
+    flex: 1 1 40%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.2s,
+                transform 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.2s;
+
+    &.animate-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 992px) {
+      align-items: center;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .section-badge {
+      font-size: 1rem;
+      font-weight: 800;
+      color: $fastcat-orange;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+      display: inline-block;
+      text-transform: uppercase;
+    }
+
+    .section-main-title {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: $deep-maritime-navy;
+      margin: 0 0 24px 0;
+    }
+
+    .section-sub-desc {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: $navy-muted;
+      margin: 0 0 40px 0;
+    }
+  }
+
+  .btn-learn-how {
+    display: inline-block;
+    background-color: $fastcat-orange;
+    color: #ffffff;
+    padding: 14px 36px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px $brand-orange-glow;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      background-color: color-mix(in srgb, black 8%, $fastcat-orange);
+      box-shadow: 0 6px 20px rgba($fastcat-orange, 0.45);
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// Reminders
+.travel-reminders-section {
+  width: 100%;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+
+  &.animate-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reminders-card-wrapper {
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+
+  @media (max-width: 992px) {
+    flex-direction: column-reverse;
+  }
+}
+
+.reminders-content-col {
+  flex: 1.3;
+  padding: 4.5rem 3rem 4.5rem 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  z-index: 2;
+
+  @media (max-width: 992px) {
+    padding: 2.5rem 2rem;
+  }
+
+  .reminders-badge {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #ff7b00;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.75rem;
+    display: inline-block;
+    text-transform: uppercase;
+  }
+
+  .reminders-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 1rem 0;
+    line-height: 1.25;
+
+    @media (max-width: 1200px) {
+      font-size: 2rem;
+    }
+    @media (max-width: 576px) {
+      font-size: 1.6rem;
+    }
+  }
+
+  .reminders-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0 0 2rem 0;
+  }
+
+  .reminders-list-simple {
+    margin: 0 0 2rem 0;
+    padding-left: 1.5rem;
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1.6;
+
+    li {
+      margin-bottom: 0.85rem;
+      padding-left: 0.5rem;
+      font-weight: 500;
+    }
+  }
+
+  .reminders-closing-tag {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+}
+
+.reminders-mascot-col {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+
+  @media (max-width: 992px) {
+    width: 100%;
+    height: 320px;
+  }
+
+  .mascot-bg-plate {
+    position: absolute;
+    bottom: 5%;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0) 100%);
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .mascot-image-container {
+    width: 360px;
+    max-width: 90%;
+    height: auto;
+    position: relative;
+    z-index: 2;
+    margin-top: -100px;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.65));
+
+    .cat-mascot-img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+  }
+}
